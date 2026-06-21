@@ -1,0 +1,27 @@
+@import "tailwindcss";
+@import "flowbite-react/plugin/tailwindcss";
+@source "../.flowbite-react/class-list.json";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-stone-50; 
+    /* Adjust to bg-slate-50 or bg-zinc-50 based on your taste */
+  }
+}
+
+:root {
+  font-family: "Poppins";
+}
+
+.cards-container {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(300px, 1fr)
+  );
+  gap: 20px;
+}
