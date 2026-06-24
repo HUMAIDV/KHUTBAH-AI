@@ -4,8 +4,9 @@ import Home from './pages/Home';
 import UploadKhutbah from './pages/UploadKhutbah';
 import Khutbahs from './pages/Khutbahs';
 import { Nav } from './components/Navbar.jsx'
-import { SideBar } from './components/Sidebar.jsx';
+// import { SideBar } from './components/Sidebar.jsx';
 import BackButton from './components/BackButton.jsx';
+import KhutbahDetails from './pages/KhutbahDetails.jsx';
 
 function App() {
   return (
@@ -29,6 +30,8 @@ function App() {
           path="/khutbahs"
           element={<Khutbahs />}
         />
+
+        <Route path="/khutbahs/:id" element={<KhutbahDetails />} />
 
       </Routes>
 

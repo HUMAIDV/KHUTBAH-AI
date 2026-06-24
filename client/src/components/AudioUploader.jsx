@@ -23,19 +23,35 @@ export default function AudioUploadComponent() {
     try {
       const fileName = `${Date.now()}-${file.name}`;
 
+      console.time("total");
+      console.time("upload");
+
       // 1. Upload to Supabase Storage
       const { data: uploadData, error: uploadError } = await supabase.storage
         .from("khutbah-audio")
         .upload(fileName, file);
 
+      console.timeEnd("upload");
+
+            console.log(
+        "File Size:",
+        (file.size / 1024 / 1024).toFixed(2),
+        "MB"
+      );
+
       if (uploadError) {
         throw new Error(`Supabase Upload Failed: ${uploadError.message}`);
       }
+
+      console.time("publicUrl");
 
       // 2. Get Public URL
       const { data: publicUrlData } = supabase.storage
         .from("khutbah-audio")
         .getPublicUrl(fileName);
+
+      console.timeEnd("publicUrl");
+      
 
       if (!publicUrlData?.publicUrl) {
         throw new Error("Failed to generate public URL from storage.");
@@ -43,11 +59,17 @@ export default function AudioUploadComponent() {
 
       const publicUrl = publicUrlData.publicUrl;
 
+      console.time("save-db");
+
+
       // 3. Save reference to local Express backend
       await axios.post("http://localhost:5000/api/khutbahs", {
         title: file.name,
         audio_url: publicUrl,
       });
+
+      console.timeEnd("save-db");
+      console.timeEnd("total");
 
       // 4. Success handling & navigation
       toast.success("Audio Uploaded Successfully!");
@@ -74,12 +96,13 @@ export default function AudioUploadComponent() {
         Upload Audio File
       </Label>
       
-      <FileInput 
-        className="!bg-black text-gray-300"
-        id="audio-file-upload" 
-        accept="audio/*"
-        onChange={(e) => setFile(e.target.files[0])}
-      />
+     <FileInput 
+  className="!bg-black text-gray-300"
+  id="audio-file-upload" 
+  accept="audio/*, .mpeg, audio/mpeg"
+  onChange={(e) => setFile(e.target.files[0])}
+/>
+
       
       <HelperText className="mt-1">
       Audio files only.

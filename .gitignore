@@ -11,6 +11,26 @@ node_modules/
 .pnp
 .pnp.js
 
+# Python
+venv/
+__pycache__/
+*.pyc
+
+# Whisper/OpenAI cache
+.cache/
+
+
+# Audio uploads
+uploads/
+*.mp3
+*.wav
+*.mpeg
+*.m4a
+
+# OS files
+.DS_Store
+Thumbs.db
+
 # Production outputs
 dist/
 build/
